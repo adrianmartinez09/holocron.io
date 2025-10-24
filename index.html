@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Star Wars - Lado Oscuro y Luminoso</title>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-image: url('choose.jpg');
+      background-size: cover;
+      background-attachment: fixed;
+      color: #f0f0f0;
+    }
+
+    header {
+      background-color: rgba(0, 0, 0, 0.7);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 10px;
+      border-bottom: 2px solid #ffe81f;
+    }
+
+    header h1 {
+      color: #ffe81f;
+      margin: 0 0 12px 0;
+      text-shadow: 0 0 15px #ffe81f;
+      animation: glow 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #ffe81f; }
+      to   { text-shadow: 0 0 30px #fff700; }
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 6px;
+      background: rgba(255,255,255,0.02);
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.4);
+    }
+
+    .navbar input[type="text"] {
+      padding: 8px;
+      border-radius: 6px;
+      border: none;
+      width: 220px;
+      max-width: 70%;
+    }
+
+    .navbar button {
+      background-color: #444;
+      color: white;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+
+    .navbar button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(255,232,31,0.12);
+    }
+
+
+    main {
+      display: flex;
+      gap: 30px;
+      justify-content: center;
+      padding: 40px 16px;
+      flex-wrap: wrap;
+    }
+
+    .side {
+      border: 1px solid #555;
+      background-color: rgba(0, 0, 0, 0.7);
+      padding: 20px;
+      border-radius: 12px;
+      width: 40%;
+      box-shadow: 0 0 15px rgba(255, 255, 255, 0.15);
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+
+    .side:hover {
+      transform: scale(1.03);
+    }
+
+  
+    .side img {
+      width: 100%;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      animation: pulse 4s infinite alternate;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 15px rgba(255,255,255,0.2); }
+      100% { box-shadow: 0 0 40px rgba(255,255,255,0.6); transform: scale(1.02); }
+    }
+
+   
+    .dark {
+      border-color: crimson;
+      box-shadow: 0 0 20px crimson;
+    }
+
+    .light {
+      border-color: deepskyblue;
+      box-shadow: 0 0 20px deepskyblue;
+    }
+
+    .dark img {
+      animation: darkPulse 4s infinite alternate;
+    }
+
+    .light img {
+      animation: lightPulse 4s infinite alternate;
+    }
+
+    @keyframes darkPulse {
+      0% { box-shadow: 0 0 15px crimson; }
+      100% { box-shadow: 0 0 40px red; transform: scale(1.05); }
+    }
+
+    @keyframes lightPulse {
+      0% { box-shadow: 0 0 15px deepskyblue; }
+      100% { box-shadow: 0 0 40px #00ffff; transform: scale(1.05); }
+    }
+
+    .btn-dark {
+      background-color: crimson;
+      box-shadow: 0 0 15px crimson;
+    }
+
+    .btn-dark:hover {
+      background-color: #ff4d4d;
+      box-shadow: 0 0 25px #ff4d4d;
+    }
+
+    .btn-light {
+      background-color: deepskyblue;
+      box-shadow: 0 0 15px deepskyblue;
+    }
+
+    .btn-light:hover {
+      background-color: #66ccff;
+      box-shadow: 0 0 25px #66ccff;
+    }
+
+    @media (max-width: 900px) {
+      .side { width: 90%; }
+      .navbar { max-width: 420px; }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>Holocron</h1>
+
+    <nav class="navbar">
+      <input type="text" placeholder="Buscar en la Fuerza...">
+      <button id="loginBtn">Login</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="side dark">
+      <h2>Lado Oscuro</h2>
+      <img src="darkside.jpg" alt="Lado Oscuro">
+      <p>El poder del lado oscuro fluye a través de la ira, el odio y la ambición.</p>
+      <button class="btn-dark" id="darkBtn">0 Likes</button>
+    </section>
+
+    <section class="side light">
+      <h2>Lado Luminoso</h2>
+      <img src="lightside.jpg" alt="Lado Luminoso">
+      <p>El lado luminoso brilla con la paz, la serenidad y la compasión de la Fuerza.</p>
+      <button class="btn-light" id="lightBtn">0 Likes</button>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
